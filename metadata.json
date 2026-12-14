@@ -1,0 +1,6 @@
+{
+  "name": "عروج کیمرا: نبرد اسطوره‌ها | Chimera Ascent",
+  "description": "بازی تاکتیکی ترکیب هیولاها، عروج کمیابی کارت‌های تکراری از معمولی به اسطوره‌ای، چیدمان 6 قهرمان، ارتقاء لول و اسکیل، و نبرد هم‌زمان",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

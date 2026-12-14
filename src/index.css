@@ -1,0 +1,777 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant sm (@container app (width >= 40rem));
+@custom-variant md (@container app (width >= 48rem));
+@custom-variant lg (@container app (width >= 64rem));
+@custom-variant xl (@container app (width >= 80rem));
+@custom-variant 2xl (@container app (width >= 96rem));
+@custom-variant short-h (@container app (height <= 540px));
+
+@layer base {
+  :root {
+    --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    --nav-h: 62px;
+    --hud-top: 46px;
+  }
+
+  #root {
+    container-type: size;
+    container-name: app;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  #root > * {
+    --nav-h: 62px;
+    --hud-top: 46px;
+  }
+
+  @container app (width >= 640px) {
+    #root > * {
+      --nav-h: 68px;
+      --hud-top: 52px;
+    }
+  }
+
+  @container app (width >= 1024px) {
+    #root > * {
+      --nav-h: 74px;
+      --hud-top: 56px;
+    }
+  }
+
+  @container app (height <= 540px) {
+    #root > * {
+      --nav-h: 52px;
+      --hud-top: 42px;
+    }
+  }
+
+  html {
+    overscroll-behavior: none;
+  }
+
+  html,
+  body {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  html.portrait-lock-rotated,
+  html.portrait-lock-rotated body {
+    overflow: hidden;
+    width: 100vw;
+    height: 100dvh;
+  }
+
+  html.portrait-lock-rotated #root {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100dvh;
+    height: 100dvw;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    transform-origin: center center;
+    overflow: hidden;
+  }
+
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  body {
+    background-color: #0B0E14;
+    color: #F1F5F9;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-sans);
+}
+
+.font-mono-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile battle & UI motion (compositor-only: transform, opacity) */
+@keyframes floatDamage {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) scale(0.95);
+  }
+}
+
+@keyframes hitShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-5px, 1px, 0); }
+  45% { transform: translate3d(4px, -1px, 0); }
+  75% { transform: translate3d(-3px, 0, 0); }
+}
+
+@keyframes attackLungeHero {
+  0% { transform: translate3d(0, 0, 0); }
+  35% { transform: translate3d(38px, -2px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes attackLungeEnemy {
+  0% { transform: translate3d(0, 0, 0); }
+  35% { transform: translate3d(-38px, -2px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes breatheIdle {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -1.5px, 0) scale(1.015); }
+}
+
+@keyframes chestFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.02); }
+}
+
+@keyframes altarPulse {
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slashBurst {
+  0% { opacity: 0; transform: scale(0.4) rotate(-18deg); }
+  30% { opacity: 1; transform: scale(1.15) rotate(4deg); }
+  100% { opacity: 0; transform: scale(1.45) rotate(12deg); }
+}
+
+@keyframes bgBreezeSway {
+  0%, 100% { transform: scale(1.045) translate3d(0px, 0px, 0); }
+  35% { transform: scale(1.055) translate3d(-10px, -4px, 0); }
+  70% { transform: scale(1.05) translate3d(8px, -2px, 0); }
+}
+
+@keyframes windGust {
+  0% { transform: translate3d(-10%, 10px, 0) rotate(-3deg) scaleX(0.8); opacity: 0; }
+  18% { opacity: 0.75; }
+  80% { opacity: 0.5; }
+  100% { transform: translate3d(260%, -22px, 0) rotate(-3deg) scaleX(1.25); opacity: 0; }
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translate3d(-4%, 0px, 0) scale(1.03); }
+  50% { transform: translate3d(5%, -5px, 0) scale(1.06); }
+}
+
+@keyframes cloudDriftReverse {
+  0%, 100% { transform: translate3d(4%, 0px, 0) scale(1.04); }
+  50% { transform: translate3d(-5%, 4px, 0) scale(1.02); }
+}
+
+@keyframes emberFloat {
+  0% { transform: translate3d(0px, 0px, 0) scale(0.7); opacity: 0; }
+  20% { opacity: 0.85; }
+  75% { opacity: 0.55; }
+  100% { transform: translate3d(85px, -110px, 0) scale(1.25); opacity: 0; }
+}
+
+@keyframes woundedMild {
+  0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+  50% { transform: translate3d(0px, 1px, 0) rotate(-0.8deg); }
+}
+
+@keyframes woundedHeavy {
+  0%, 100% { transform: translate3d(0px, 0px, 0) rotate(-0.4deg); }
+  45% { transform: translate3d(0.6px, 1.5px, 0) rotate(-1.5deg); }
+  75% { transform: translate3d(-0.4px, 0.5px, 0) rotate(-0.5deg); }
+}
+
+@keyframes criticalStrain {
+  0%, 100% { transform: translate3d(0px, 0px, 0) rotate(-0.8deg); }
+  30% { transform: translate3d(-1px, 1.5px, 0) rotate(-2deg); }
+  58% { transform: translate3d(0.8px, 0px, 0) rotate(-0.4deg); }
+  82% { transform: translate3d(-0.8px, 1.5px, 0) rotate(-1.7deg); }
+}
+
+.animate-float-dmg {
+  animation: floatDamage 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hit-shake {
+  animation: hitShake 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-lunge-hero {
+  animation: attackLungeHero 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-lunge-enemy {
+  animation: attackLungeEnemy 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-breathe {
+  transform-origin: bottom center;
+  animation: breatheIdle 2.9s ease-in-out infinite;
+}
+
+.animate-wounded-mild {
+  transform-origin: bottom center;
+  animation: woundedMild 2.4s ease-in-out infinite;
+}
+
+.animate-wounded-heavy {
+  transform-origin: bottom center;
+  animation: woundedHeavy 1.85s ease-in-out infinite;
+}
+
+.animate-critical-strain {
+  transform-origin: bottom center;
+  animation: criticalStrain 1.25s ease-in-out infinite;
+}
+
+@keyframes idleWarrior {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translate3d(1.8px, -3.5px, 0) rotate(2deg) scale(1.018);
+  }
+  65% {
+    transform: translate3d(-1.5px, -5px, 0) rotate(-1.8deg) scale(1.012);
+  }
+}
+
+@keyframes idleHeavy {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  45% {
+    transform: translate3d(0, -4px, 0) rotate(1.6deg) scale(1.02, 0.985);
+  }
+  75% {
+    transform: translate3d(0, 1px, 0) rotate(-1.4deg) scale(1);
+  }
+}
+
+@keyframes idleProwl {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  35% {
+    transform: translate3d(3.5px, -3px, 0) rotate(2.6deg) scale(1.022, 0.975);
+  }
+  70% {
+    transform: translate3d(-2.5px, -4.5px, 0) rotate(-2.2deg) scale(1.015);
+  }
+}
+
+@keyframes idleHover {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-2.2deg) scale(1);
+  }
+  35% {
+    transform: translate3d(2.5px, -8.5px, 0) rotate(3.2deg) scale(1.03);
+  }
+  70% {
+    transform: translate3d(-2.5px, -4px, 0) rotate(0.6deg) scale(1.015);
+  }
+}
+
+@keyframes idleChannel {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  40% {
+    transform: translate3d(0, -5.5px, 0) rotate(-2.1deg) scale(1.022);
+  }
+  78% {
+    transform: translate3d(0, -2px, 0) rotate(1.9deg) scale(1.01);
+  }
+}
+
+.animate-idle-warrior {
+  transform-origin: 50% 94%;
+  animation: idleWarrior 2.05s ease-in-out infinite;
+}
+
+.animate-idle-heavy {
+  transform-origin: 50% 95%;
+  animation: idleHeavy 2.75s ease-in-out infinite;
+}
+
+.animate-idle-prowl {
+  transform-origin: 50% 94%;
+  animation: idleProwl 1.75s ease-in-out infinite;
+}
+
+.animate-idle-hover {
+  transform-origin: 50% 60%;
+  animation: idleHover 1.95s ease-in-out infinite;
+}
+
+.animate-idle-channel {
+  transform-origin: 50% 90%;
+  animation: idleChannel 2.35s ease-in-out infinite;
+}
+
+@keyframes stoneCrumbleCollapse {
+  0% {
+    opacity: 0.92;
+    transform: translate3d(0, -18px, 0) scale(0.86, 1.22) rotate(-2deg);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(-2px, -4px, 0) scale(1.06, 0.94) rotate(1.6deg);
+  }
+  52% {
+    transform: translate3d(2px, 1px, 0) scale(1.04, 0.92) rotate(-1deg);
+  }
+  74% {
+    transform: translate3d(-1px, -2px, 0) scale(1.01, 0.98) rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+  }
+}
+
+@keyframes fleshFallCollapse {
+  0% {
+    opacity: 0.94;
+    transform: translate3d(0, -14px, 0) scale(0.92, 1.06) rotate(16deg);
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(1.03, 0.94) rotate(-3deg);
+  }
+  72% {
+    transform: translate3d(0, -1px, 0) scale(1.01, 0.98) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+  }
+}
+
+@keyframes spectralDissolveCollapse {
+  0% {
+    opacity: 0.92;
+    transform: translate3d(0, -12px, 0) scale(0.95, 1.04) rotate(14deg);
+    filter: brightness(1.25);
+  }
+  55% {
+    opacity: 0.96;
+    transform: translate3d(0, 2px, 0) scale(1.02, 0.95) rotate(-2deg);
+    filter: brightness(0.95);
+  }
+  100% {
+    opacity: 0.94;
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes flameAshCollapse {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, -12px, 0) scale(0.94, 1.05) rotate(15deg);
+    filter: brightness(1.3);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(1.03, 0.95) rotate(-2deg);
+    filter: brightness(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+.animate-stone-crumble {
+  transform-origin: 50% 94%;
+  animation: stoneCrumbleCollapse 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-flesh-collapse {
+  transform-origin: 50% 88%;
+  animation: fleshFallCollapse 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-spectral-collapse {
+  transform-origin: 50% 88%;
+  animation: spectralDissolveCollapse 560ms ease-out forwards;
+}
+
+.animate-flame-collapse {
+  transform-origin: 50% 88%;
+  animation: flameAshCollapse 540ms ease-out forwards;
+}
+
+.animate-chest-float {
+  animation: chestFloat 3.4s ease-in-out infinite;
+}
+
+.animate-altar-pulse {
+  animation: altarPulse 2.6s ease-in-out infinite;
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slash-burst {
+  animation: slashBurst 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bg-breeze {
+  animation: bgBreezeSway 18s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.animate-wind-gust {
+  animation: windGust 11s linear infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 19s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.animate-cloud-drift-rev {
+  animation: cloudDriftReverse 24s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.animate-ember-float {
+  animation: emberFloat 8s ease-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes stageClickBurst {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.72);
+  }
+  55% {
+    opacity: 0.72;
+    transform: scale(1.62);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.25);
+  }
+}
+
+@keyframes stageFrontierBeacon {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 0.25;
+    transform: scale(1.38);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.52);
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes runeSlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-stage-burst {
+  animation: stageClickBurst 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-stage-beacon {
+  animation: stageFrontierBeacon 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-modal-pop {
+  animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rune-spin {
+  animation: runeSlowSpin 14s linear infinite;
+  will-change: transform;
+}
+
+.tactile-press {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease, border-color 180ms ease;
+}
+.tactile-press:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+/* V-Sync GPU compositor isolation for smooth, tear-free vertical and horizontal scrolling */
+.vsync-scroll,
+[class*="overflow-y-auto"],
+[class*="overflow-x-auto"] {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: scroll-position;
+}
+
+.gpu-layer {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  contain: layout paint;
+}
+
+.gpu-strict {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  contain: strict;
+}
+
+/* Chimera Fusion Transformation Animations (compositor-only: transform, opacity) */
+@keyframes fuseConvergeLeft {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  65% {
+    opacity: 0.95;
+    transform: translate3d(44px, -4px, 0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(72px, 0, 0) scale(0.35);
+  }
+}
+
+@keyframes fuseConvergeRight {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  65% {
+    opacity: 0.95;
+    transform: translate3d(-44px, -4px, 0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-72px, 0, 0) scale(0.35);
+  }
+}
+
+@keyframes fuseCoreCharge {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.5) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.18) rotate(220deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.45) rotate(360deg);
+  }
+}
+
+@keyframes fuseShockwave {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.3);
+  }
+  55% {
+    opacity: 0.65;
+    transform: scale(1.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.35);
+  }
+}
+
+@keyframes fuseFlashBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  25% {
+    opacity: 0.92;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes fuseMutantEmerge {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.38);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.1);
+  }
+  80% {
+    transform: translate3d(0, 1px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-fuse-converge-left {
+  animation: fuseConvergeLeft 660ms cubic-bezier(0.32, 0, 0.24, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fuse-converge-right {
+  animation: fuseConvergeRight 660ms cubic-bezier(0.32, 0, 0.24, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fuse-core {
+  animation: fuseCoreCharge 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fuse-shockwave {
+  animation: fuseShockwave 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fuse-flash {
+  animation: fuseFlashBurst 620ms ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fuse-emerge {
+  animation: fuseMutantEmerge 640ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-dmg,
+  .animate-hit-shake,
+  .animate-lunge-hero,
+  .animate-lunge-enemy,
+  .animate-breathe,
+  .animate-wounded-mild,
+  .animate-wounded-heavy,
+  .animate-critical-strain,
+  .animate-idle-warrior,
+  .animate-idle-heavy,
+  .animate-idle-prowl,
+  .animate-idle-hover,
+  .animate-idle-channel,
+  .animate-chest-float,
+  .animate-altar-pulse,
+  .animate-fade-slide-up,
+  .animate-slash-burst,
+  .animate-bg-breeze,
+  .animate-wind-gust,
+  .animate-cloud-drift,
+  .animate-cloud-drift-rev,
+  .animate-ember-float,
+  .animate-stage-burst,
+  .animate-stage-beacon,
+  .animate-modal-pop,
+  .animate-rune-spin,
+  .animate-stone-crumble,
+  .animate-flesh-collapse,
+  .animate-spectral-collapse,
+  .animate-flame-collapse,
+  .animate-fuse-converge-left,
+  .animate-fuse-converge-right,
+  .animate-fuse-core,
+  .animate-fuse-shockwave,
+  .animate-fuse-flash,
+  .animate-fuse-emerge {
+    animation: none !important;
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0E14;
+}
+::-webkit-scrollbar-thumb {
+  background: #273043;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3B4761;
+}
